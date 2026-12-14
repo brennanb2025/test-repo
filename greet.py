@@ -1,3 +1,6 @@
+import sys
+
+
 def greet(name="world"):
     """Print a greeting for the given name."""
     message = f"Hello, {name}!"
@@ -5,5 +8,6 @@ def greet(name="world"):
 
 
 if __name__ == "__main__":
-    greet("world")
-    greet("test")
+    names = sys.argv[1:] or ["world", "test"]
+    for name in names:
+        greet(name)
